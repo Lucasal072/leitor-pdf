@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:">
+  <title>Leitor PDF</title>
+  <link rel="stylesheet" href="../node_modules/pdfjs-dist/web/pdf_viewer.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="toolbar">
+    <button id="open" title="Abrir PDF (Ctrl+O)">Abrir PDF</button>
+    <span id="docTitle"></span>
+    <div class="group">
+      <button id="prev" title="Página anterior">‹</button>
+      <input id="pageNum" type="number" min="1" value="1" aria-label="Página">
+      <span id="pageCount">/ –</span>
+      <button id="next" title="Próxima página">›</button>
+    </div>
+    <div class="group">
+      <button id="zoomOut" title="Diminuir zoom (Ctrl+-)">−</button>
+      <button id="zoomFit" title="Ajustar à largura (Ctrl+0)">Ajustar</button>
+      <button id="zoomIn" title="Aumentar zoom (Ctrl++)">+</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="viewerWrap">
+      <div id="viewerContainer" tabindex="0">
+        <div id="viewer" class="pdfViewer"></div>
+      </div>
+      <div id="findBar" hidden>
+        <input id="findInput" type="text" placeholder="Buscar no PDF…" autocomplete="off" spellcheck="false">
+        <span id="findCount"></span>
+        <button id="findPrev" title="Anterior (Shift+Enter)">↑</button>
+        <button id="findNext" title="Próximo (Enter)">↓</button>
+        <button id="findClose" title="Fechar (Esc)">✕</button>
+      </div>
+      <div id="empty">
+        <p><strong>Abra um PDF</strong> ou arraste um arquivo para cá.</p>
+        <p>Depois, selecione uma palavra (duplo clique) para ver a definição.</p>
+      </div>
+    </section>
+
+    <aside id="dict">
+      <form id="searchForm">
+        <input id="q" type="search" placeholder="Pesquisar no dicionário…" autocomplete="off" spellcheck="false">
+      </form>
+      <div id="recent"></div>
+      <div id="result">
+        <p class="hint">Selecione uma palavra no texto para ver a definição aqui.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

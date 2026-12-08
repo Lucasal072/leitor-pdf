@@ -1,0 +1,53 @@
+{
+  "name": "leitor-pdf",
+  "version": "0.1.0",
+  "description": "Leitor de PDF com consulta a dicionários de português",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux deb"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "author": {
+    "name": "Lucasal072",
+    "email": "Lucasal072@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/Lucasal072/leitor-pdf",
+  "license": "UNLICENSED",
+  "build": {
+    "appId": "com.lucasal072.leitor-pdf",
+    "productName": "Leitor PDF",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "!**/*.map",
+      "!node_modules/pdfjs-dist/legacy/**",
+      "!node_modules/pdfjs-dist/types/**",
+      "!node_modules/pdfjs-dist/image_decoders/**",
+      "!node_modules/@napi-rs/**"
+    ],
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Office",
+      "icon": "build/icon.png",
+      "executableName": "leitor-pdf",
+      "synopsis": "Leitor de PDF com dicionário de português",
+      "mimeTypes": [
+        "application/pdf"
+      ],
+      "artifactName": "leitor-pdf_${version}_${arch}.${ext}",
+      "syncDesktopName": true
+    }
+  },
+  "desktopName": "leitor-pdf.desktop"
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="#2b2b2b"/>
+  <path d="M150 96h150l82 82v238a16 16 0 0 1-16 16H150a16 16 0 0 1-16-16V112a16 16 0 0 1 16-16z" fill="#f7f5f0"/>
+  <path d="M300 96l82 82h-66a16 16 0 0 1-16-16z" fill="#d5cebd"/>
+  <text x="256" y="340" font-family="Georgia, 'Noto Serif', serif" font-size="150" font-weight="700" fill="#6b4e16" text-anchor="middle">Aa</text>
+  <rect x="176" y="368" width="160" height="14" rx="7" fill="#6ea8fe"/>
+</svg>
